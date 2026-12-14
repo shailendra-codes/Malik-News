@@ -314,11 +314,11 @@ setInterval(() => {
   const timer = setInterval(function() {
     const allCards = document.querySelectorAll('article, .news-card');
     checkCount++;
-    if (allCards.length > 25) {
+    if (allCards.length > 15) {
       clearInterval(timer);
       if (document.getElementById('loadMoreBox')) return;
 
-      let visibleCount = 25;
+      let visibleCount = 15;
       const container = allCards[0].parentElement;
 
       const btnBox = document.createElement('div');
@@ -337,7 +337,7 @@ setInterval(() => {
       }
 
       document.getElementById('loadMoreBtn').addEventListener('click', function() {
-        visibleCount += 25;
+        visibleCount += 15;
         updateNewsDisplay();
       });
 
