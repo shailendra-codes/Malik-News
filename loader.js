@@ -308,36 +308,43 @@ setInterval(() => {
   document.head.appendChild(script);
 })();
 
-// एक बार में केवल 25 अंक दिखाने और "पुराने अंक देखें" बटन जोड़ने का कोड
-setTimeout(function() {
-  const allCards = document.querySelectorAll('.news-card');
-  if (allCards.length > 25) {
-    let visibleCount = 25;
-    const container = allCards[0].parentElement;
-   
-    const btnBox = document.createElement('div');
-    btnBox.id = 'loadMoreBox';
-    btnBox.style.cssText = 'text-align: center; margin: 25px 0;';
-    btnBox.innerHTML = '<button id="loadMoreBtn" style="background: #1e3a8a; color: #ffffff; border: none; padding: 12px 26px; font-size: 1rem; font-weight: 700; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">📚 पुराने अंक देखें (और खबरें लोड करें) ↓</button>';
-    container.appendChild(btnBox);
+// सभी नए और पुराने अंकों में से एक बार में केवल 25 अंक दिखाने का पक्का कोड
+(function initPagination() {
+  let checkCount = 0;
+  const timer = setInterval(function() {
+    const allCards = document.querySelectorAll('article, .news-card');
+    checkCount++;
+    if (allCards.length > 25) {
+      clearInterval(timer);
+      if (document.getElementById('loadMoreBox')) return;
 
-    function updateNewsDisplay() {
-      allCards.forEach((card, index) => {
-        card.style.display = (index < visibleCount) ? 'block' : 'none';
-      });
-      if (visibleCount >= allCards.length) {
-        btnBox.style.display = 'none';
+      let visibleCount = 25;
+      const container = allCards[0].parentElement;
+
+      const btnBox = document.createElement('div');
+      btnBox.id = 'loadMoreBox';
+      btnBox.style.cssText = 'text-align: center; margin: 25px 0;';
+      btnBox.innerHTML = '<button id="loadMoreBtn" style="background: #1e3a8a; color: #ffffff; border: none; padding: 12px 26px; font-size: 1rem; font-weight: 700; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">📚 पुराने अंक देखें (और खबरें लोड करें) ↓</button>';
+      container.appendChild(btnBox);
+
+      function updateNewsDisplay() {
+        allCards.forEach((card, index) => {
+          card.style.display = (index < visibleCount) ? 'block' : 'none';
+        });
+        if (visibleCount >= allCards.length) {
+          btnBox.style.display = 'none';
+        }
       }
-    }
 
-    document.getElementById('loadMoreBtn').addEventListener('click', function() {
-      visibleCount += 25;
+      document.getElementById('loadMoreBtn').addEventListener('click', function() {
+        visibleCount += 25;
+        updateNewsDisplay();
+      });
+
       updateNewsDisplay();
-    });
-
-    updateNewsDisplay();
-  }
-}, 600);
- 
- 
+    } else if (checkCount > 20) {
+      clearInterval(timer);
+    }
+  }, 400);
+})();
  
