@@ -307,5 +307,37 @@ setInterval(() => {
   script.setAttribute('data-utcoffset', '6');
   document.head.appendChild(script);
 })();
+
+// एक बार में केवल 25 अंक दिखाने और "पुराने अंक देखें" बटन जोड़ने का कोड
+setTimeout(function() {
+  const allCards = document.querySelectorAll('.news-card');
+  if (allCards.length > 25) {
+    let visibleCount = 25;
+    const container = allCards[0].parentElement;
+   
+    const btnBox = document.createElement('div');
+    btnBox.id = 'loadMoreBox';
+    btnBox.style.cssText = 'text-align: center; margin: 25px 0;';
+    btnBox.innerHTML = '<button id="loadMoreBtn" style="background: #1e3a8a; color: #ffffff; border: none; padding: 12px 26px; font-size: 1rem; font-weight: 700; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">📚 पुराने अंक देखें (और खबरें लोड करें) ↓</button>';
+    container.appendChild(btnBox);
+
+    function updateNewsDisplay() {
+      allCards.forEach((card, index) => {
+        card.style.display = (index < visibleCount) ? 'block' : 'none';
+      });
+      if (visibleCount >= allCards.length) {
+        btnBox.style.display = 'none';
+      }
+    }
+
+    document.getElementById('loadMoreBtn').addEventListener('click', function() {
+      visibleCount += 25;
+      updateNewsDisplay();
+    });
+
+    updateNewsDisplay();
+  }
+}, 600);
+ 
  
  
